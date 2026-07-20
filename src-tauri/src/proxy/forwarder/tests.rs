@@ -393,6 +393,7 @@ async fn copilot_auto_forwarding_pairs_model_and_session_and_recovers_from_401s(
                     idle_timeout: 5,
                 },
                 None,
+                None,
                 hook,
             )
             .collect()
