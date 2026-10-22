@@ -1223,6 +1223,7 @@ pub(crate) fn create_logged_passthrough_stream_with_terminal_hook(
     )
 }
 
+#[allow(clippy::too_many_arguments)] // 参数为流管线装配所需，上游同款函数本就接近上限
 fn create_logged_passthrough_stream_with_max_pending_bytes(
     stream: impl Stream<Item = Result<Bytes, std::io::Error>> + Send + 'static,
     tag: &'static str,
