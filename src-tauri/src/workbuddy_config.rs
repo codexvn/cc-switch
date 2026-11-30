@@ -1,6 +1,6 @@
 //! WorkBuddy（腾讯）的自定义模型配置：`~/.workbuddy/models.json`。
 //!
-//! WorkBuddy 桌面端内置 CodeBuddy Code 引擎，启动引擎时把 `CODEBUDDY_CONFIG_DIR` 指到
+//! WorkBuddy 桌面端内置 CodeBuddy 引擎，启动引擎时把 `CODEBUDDY_CONFIG_DIR` 指到
 //! 自己的数据目录（默认 `~/.workbuddy`，可用 `WORKBUDDY_CONFIG_DIR` 覆盖），所以它和
 //! CodeBuddy 的 `~/.codebuddy` 互不共享。文件格式：
 //!
@@ -36,7 +36,7 @@ const SHARED_FIELDS: [&str; 4] = ["vendor", "url", "apiKey", "api"];
 /// 卡片「添加」时还原那个号的登录文件（同一时间只有一张在「已添加」）。它不是自定义模型，从不写进 models.json（添加、编辑、
 /// 同步、移除、删除都跳过文件）。
 pub(crate) fn is_official_provider(provider: &crate::provider::Provider) -> bool {
-    provider.category.as_deref() == Some("official")
+    provider.has_official_category()
 }
 
 pub(crate) fn data_dir() -> PathBuf {
