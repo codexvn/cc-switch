@@ -1,0 +1,12 @@
+{
+  "version": "4.0.44-fix",
+  "items": [
+    {
+      "type": "new",
+      "zh": "同步上游 v4.0.44：CodeBuddy、ZCode、插件页与隐私过滤",
+      "zh-TW": "同步上游 v4.0.44：CodeBuddy、ZCode、外掛頁與隱私過濾",
+      "en": "Synced with upstream v4.0.44: CodeBuddy, ZCode, plugins page and privacy filtering",
+      "ja": "上游 v4.0.44 と同期：CodeBuddy、ZCode、プラグイン等"
+    }
+  ]
+}
