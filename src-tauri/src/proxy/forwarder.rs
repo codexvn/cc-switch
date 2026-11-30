@@ -1924,7 +1924,13 @@ impl RequestForwarder {
                     provider,
                     api_format,
                 );
-                privacy_dirty |= self.apply_media_prevention(&mut mapped_body, provider) > 0;
+                // count_tokens 的 body 结构本身就是计数输入，不能做 media 剥离，
+                // 否则 Desktop 看到的上下文占用会系统性偏低。
+                privacy_dirty |= if !is_count_tokens {
+                    self.apply_media_prevention(&mut mapped_body, provider) > 0
+                } else {
+                    false
+                };
             }
         }
         // count_tokens 永远透传：忽略 apiFormat 的 openai/gemini 转换开关。
